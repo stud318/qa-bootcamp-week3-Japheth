@@ -4,13 +4,13 @@ This is your starting point for Week 3. Create your own copy with **Use this tem
 
 ## What's in here
 
-| Folder | What it's for |
-|---|---|
-| `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
+| Folder           | What it's for                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `data/`          | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items).                                                                                       |
+| `sql/`           | Your SQL queries go here.                                                                                                                                                                  |
+| `python_basics/` | Your Python practice scripts go here.                                                                                                                                                      |
+| `src/`           | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
+| `tests/`         | Your pytest tests. `test_setup.py` checks your environment is ready.                                                                                                                       |
 
 ## You need
 
@@ -56,3 +56,19 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
+### Running Tests and Experiments
+
+Run the regression tests in the `tests/` directory:
+
+```bash
+pytest
+```
+
+Run the AI evaluation experiments in the `experiments/` directory:
+
+```bash
+pytest experiments/
+```
+
+The regression tests include mock support agent checks for tool selection, argument accuracy, order status changes and execution steps. Some agent tests currently fail intentionally because they expose known defects in the mock agent. These failures are documented for future regression tracking.
