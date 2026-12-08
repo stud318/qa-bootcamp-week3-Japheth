@@ -19,9 +19,8 @@ test_user_3 = {
 }
 
 # 2. The is_notified function
-def is_notified(user):
-    # Use .get() with a default empty dictionary to handle missing settings.
-    # Then use .get() again to return False if notifications is missing.
+def is_notified(user: dict) -> bool:
+    # Safely handle missing settings and notifications.
     return user.get("settings", {}).get("notifications", False)
 
 # 3. Run and print
